@@ -78,6 +78,7 @@ dispatch: `integrate_likelihood_extrinsic_batchmode` ~lines 1169-1244.
 - `gotchas.md` — the traps, with the symptom that reveals each.
 - `design-history.md` — why the integrators are built the way they are.
 - `workflow-recovery.md` — bounded native rescue, partial ILE reuse, and operational repair.
+- [Job timing and projections](skills/rift-job-timing/references/forecasting.md) — phase timing, scheduler tails, and conditional ETAs. See the [Codex skill](skills/rift-job-timing/SKILL.md) for the forecasting workflow.
 
 ## In-code deep dives (canonical, versioned with the code)
 
