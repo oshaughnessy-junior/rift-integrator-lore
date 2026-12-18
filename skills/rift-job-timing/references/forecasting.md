@@ -2,9 +2,9 @@
 
 ## Read the workflow and scheduler together
 
-Bind the forecast to the current scheduler, submit host, native DAG arguments, and exact run directory. Inspect active sub-DAGs directly. Parent progress can stay fixed throughout a nested fit. The generated size of a convergence loop is its maximum extent. Check actual convergence verdicts and fit-round history before estimating further rounds.
+Bind the forecast to the current scheduler, submit host, native DAG arguments, and exact run directory. Inspect active sub-DAGs directly. Parent progress can stay fixed throughout a nested fit. The generated size of a convergence loop is its maximum extent. Budget the remainder of the current round first. Until there is a verified verdict, show separate scenarios for zero, one, or several additional rounds as the observed round times warrant.
 
-Distinguish scheduler job IDs, DAG nodes, procs within a node, and physical likelihood points per proc. Count a node once after all required procs succeed. Reconcile normal, rotated, and rescue logs and preserve completion across retries. When a rescue file establishes completed work without timestamps, use it for remaining counts and exclude it from completion-rate measurements. Verify expected output files when logs are incomplete.
+Distinguish scheduler job IDs, DAG nodes, procs within a node, and physical likelihood points per proc. Map scheduler identity, cluster and proc, and retry attempt back to the logical DAG node and required proc index. Count a node once after all required procs succeed and use the latest required success as its finish. An individual successful proc does not complete a multi-proc node. Reconcile normal, rotated, and rescue logs against DAGMan completion records. When a rescue file establishes completed work without timestamps, use it for remaining counts and exclude it from completion-rate measurements. Verify expected output files when logs are incomplete.
 
 Where available, collect times for submit, match, transfer in, payload start, transfer out, and success. Check timestamp fields against live ads on the installed Condor version. A running ad can describe a worker still transferring or disconnected. Include evictions, holds, reconnects, and rematches in wall-clock throughput. Execution time can separately help compare scientific cost.
 
@@ -21,7 +21,7 @@ Compare the release or commit and container, waveform and modes, sampling and ba
 
 ## Forecast the remaining dependency chain
 
-Estimate a parallel wave from measured successful throughput at comparable concurrency and allow for its drain. When only a handful of jobs gate the next phase, inspect their ages and progress and use comparable tail behavior. A worker median is a weak estimate of a large batch's last completion. Give the ETA after the gate clears if current recovery timing is unknown.
+Estimate a parallel wave from measured successful throughput at comparable concurrency and allow for its drain. Express work and throughput in the same units. When final-stage allocation is unobserved, use comparable execution duration as a service-time input and show explicit effective-concurrency scenarios. Cap concurrent branches at the shared pool capacity. Give no firm date if a credible slot range is unavailable. When only a handful of jobs gate the next phase, inspect their ages and progress and use comparable tail behavior. A worker median is a weak estimate of a large batch's last completion. Give the ETA after the gate clears if current recovery timing is unknown.
 
 Use long baselines within comparable work and resource groups, with quiet periods included. Whole-run rates help describe historical progress but blend stages and are unreliable for remaining mixed work. Measure batch wall time from submit to last success, or model the constituent delays separately. Adding queue and transfer delays to a batch measurement that already includes them double-counts the delays.
 
